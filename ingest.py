@@ -28,7 +28,7 @@ if not documents:
 print(f"Loaded {len(documents)} PDF document(s).")
 
 text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000, 
+    chunk_size=300, 
     chunk_overlap=200,
     separators=["\n\n", "\n", ".", "!", "?", " ", ""]
     )

@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    container_name: iiitdmj-chatbot
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Mount vectorstore so updates persist (optional)
+      - ./vectorstore:/app/vectorstore

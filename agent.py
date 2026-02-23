@@ -1,6 +1,6 @@
 import os
 from typing import TypedDict, Annotated, List, Literal
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
@@ -8,14 +8,24 @@ from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
 from langchain_core.documents import Document
 from langgraph.graph import StateGraph, END
+# --- CHANGE 1: IMPORT REDIS AND REDISSAVER ---
 from langgraph.checkpoint.memory import MemorySaver 
+# from langgraph.checkpoint.redis import RedisSaver
+# import redis
+# --- END CHANGE 1 ---
 from langgraph.graph import add_messages 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0, streaming=True) 
-classification_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0,  
+) 
+classification_llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0.7,
+)
 
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L12-v2") 
 db = FAISS.load_local("vectorstore/faiss_index2", embeddings, allow_dangerous_deserialization=True)
@@ -233,7 +243,25 @@ def router(state: AgentState) -> Literal["conversational", "simple_rag", "compar
     print(f"--- ROUTING TO: {state['query_type']} ---")
     return state["query_type"]
 
+# --- CHANGE 2: REPLACE MemorySaver WITH RedisSaver ---
 checkpointer = MemorySaver()
+
+# Default to local redis if REDIS_URL is not set in .env
+# REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379")
+
+# try:
+#     # Connect to Redis
+#     # decode_responses=True is important for strings
+#     redis_client = redis.from_url(REDIS_URL, decode_responses=True)
+#     redis_client.ping() # Test connection
+#     print("--- Successfully connected to Redis ---")
+#     checkpointer = RedisSaver(conn=redis_client)
+# except Exception as e:
+#     print(f"--- FAILED to connect to Redis at {REDIS_URL}: {e} ---")
+#     print("!!! WARNING: Falling back to in-memory checkpointer. History will not be saved. !!!")
+#     checkpointer = MemorySaver()
+# --- END CHANGE 2 ---
+
 
 def build_graph():
     workflow = StateGraph(AgentState)
@@ -270,12 +298,10 @@ def build_graph():
     app = workflow.compile(checkpointer=checkpointer)
     return app
 
+# We only build the graph here and export it.
+# The `main.py` file will import this `chatbot` variable.
 chatbot = build_graph() 
 
-if __name__ == "__main__":
-    config = {"configurable": {"thread_id": "test-direct-run-1"}} 
-    print("\n--- Testing Direct Run ---")
-    inputs = {"messages": [HumanMessage(content="What is the name of director?")]}
-    for event in chatbot.stream(inputs, config, stream_mode="values"):
-        if "messages" in event:
-            event["messages"][-1].pretty_print()
+# Remove the test run from here, as it will be run from main.py
+# if __name__ == "__main__":
+#     ...

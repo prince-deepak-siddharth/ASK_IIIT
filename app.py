@@ -4,6 +4,17 @@ from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, System
 import uuid
 import asyncio
 
+# --- CSS STYLING ---
+# Define a CSS class for all assistant messages
+st.markdown("""
+<style>
+    .assistant-msg {
+        font-size: 15px;
+    }
+</style>
+""", unsafe_allow_html=True)
+# ---------------------
+
 def generate_thread_id():
     thread_id= uuid.uuid4()
     return thread_id
@@ -69,7 +80,8 @@ st.caption("This bot uses a local vector store and LangGraph to answer your ques
 for message in st.session_state['message_history']:
     with st.chat_message(message['role']):
         if message['role'] == 'assistant':
-            st.markdown(f"<div style='font-size: 15px;'>{message['content']}</div>", unsafe_allow_html=True)
+            # Use the CSS class for history
+            st.markdown(f"<div class='assistant-msg'>{message['content']}</div>", unsafe_allow_html=True)
         else:
             st.markdown(message['content'])
 
@@ -108,7 +120,8 @@ if user_input:
                             chunk_content = event["data"]["chunk"].content
                             if chunk_content:
                                 local_ai_message_content_streamed += chunk_content
-                                stream_placeholder.markdown(f"<div style='font-size: 15px;'>{local_ai_message_content_streamed}▌</div>", unsafe_allow_html=True)
+                                # Use the CSS class for streaming
+                                stream_placeholder.markdown(f"<div class='assistant-msg'>{local_ai_message_content_streamed}▌</div>", unsafe_allow_html=True)
 
                     if kind == "on_chain_end":
                         if name in ("generate_answer", "generate_synthesized_answer", "handle_chat"):
@@ -126,25 +139,30 @@ if user_input:
                 print(f"--- Using fallback: No stream content captured. Using final output from {final_name}. ---")
                 if "messages" in final_output and final_output["messages"]:
                     ai_message_content = final_output["messages"][-1].content
-                    placeholder.markdown(f"<div style='font-size: 15px;'>{ai_message_content}</div>", unsafe_allow_html=True)
+                    # Use the CSS class for fallback 1
+                    placeholder.markdown(f"<div class='assistant-msg'>{ai_message_content}</div>", unsafe_allow_html=True)
                 else:
                     print(f"--- Fallback failed: Final output from {final_name} had unexpected format: {final_output} ---")
                     ai_message_content = "Sorry, I couldn't generate a response (fallback error)."
-                    placeholder.markdown(ai_message_content) 
+                    # Use the CSS class for fallback error
+                    placeholder.markdown(f"<div class='assistant-msg'>{ai_message_content}</div>", unsafe_allow_html=True) 
 
             elif streamed_content:
                  ai_message_content = streamed_content
-                 placeholder.markdown(f"<div style='font-size: 15px;'>{ai_message_content}</div>", unsafe_allow_html=True)
+                 # Use the CSS class for main success path
+                 placeholder.markdown(f"<div class='assistant-msg'>{ai_message_content}</div>", unsafe_allow_html=True)
             else:
                  print("--- Fallback failed: No stream content and no final output captured. ---")
                  ai_message_content = "Sorry, I couldn't generate a response (capture error)."
-                 placeholder.markdown(ai_message_content)
+                 # Use the CSS class for fallback 2
+                 placeholder.markdown(f"<div class='assistant-msg'>{ai_message_content}</div>", unsafe_allow_html=True)
 
         except Exception as e:
             st.error(f"An error occurred: {e}")
             print(f"ERROR DURING STREAM/FALLBACK: {e}")
             ai_message_content = "Sorry, I encountered an error during execution."
-            placeholder.markdown(ai_message_content)
+            # Use the CSS class for main exception
+            placeholder.markdown(f"<div class='assistant-msg'>{ai_message_content}</div>", unsafe_allow_html=True)
 
     if not ai_message_content:
         ai_message_content = "Sorry, I couldn't generate a response."

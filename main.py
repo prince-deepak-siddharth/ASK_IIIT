@@ -1,73 +1,81 @@
+import uvicorn
+import uuid
 from fastapi import FastAPI
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-from agent import build_graph 
-import uvicorn
 from langchain_core.messages import HumanMessage
-import json
+
+# Import the compiled graph from your agent.py file
+from agent import chatbot 
 
 app = FastAPI(
-    title="College Chatbot Agent",
-    description="An agentic RAG chatbot with streaming and conversation history",
-    version="1.1.0"
+    title="LangGraph RAG Chatbot Server",
+    description="API server for your RAG agent with streaming and persistence."
 )
 
-agent_app = build_graph()
-
-class QueryRequest(BaseModel):
+class ChatRequest(BaseModel):
     query: str
-    thread_id: str  
+    # thread_id is optional. If not provided, a new one will be created.
+    thread_id: str | None = None
 
 @app.get("/")
-def read_root():
-    """
-    Root endpoint to check if the server is running.
-    """
-    return {"message": "College Chatbot API is running. POST to /chat"}
+async def root():
+    """A simple health check endpoint."""
+    return {"status": "ok", "message": "LangGraph RAG server is running."}
 
-@app.post("/chat")
-async def chat(request: QueryRequest):
+@app.post("/chat/stream")
+async def stream_chat(request: ChatRequest):
     """
-    Main chat endpoint.
-    It streams the agent's LLM tokens as they are generated.
-    It uses the `thread_id` to maintain conversation history.
+    Main endpoint for streaming chat responses.
+    Handles threading and token-by-token streaming.
     """
     
+    # 1. Get or create a unique thread_id for persistence
+    thread_id = request.thread_id or str(uuid.uuid4())
+    print(f"--- Using Thread ID: {thread_id} ---")
+
+    # 2. Set up the graph configuration
+    config = {"configurable": {"thread_id": thread_id}}
+    
+    # 3. Create the input for the graph
     inputs = {"messages": [HumanMessage(content=request.query)]}
-    
-    config = {"configurable": {"thread_id": request.thread_id}}
 
+    # 4. Define the async generator for streaming
     async def event_stream():
         """
-        The async generator function that streams events.
+        This is the core streaming function.
+        It uses `astream_events` to get token-by-token output from the LLM.
         """
         try:
-            async for event in agent_app.astream_events(inputs, config, version="v1"):
-                kind = event["event"]
+            # `astream_events` streams all events (nodes, tools, LLMs)
+            # We filter for just the LLM token events ("on_chat_model_stream")
+            async for event in chatbot.astream_events(inputs, config, version="v2"):
                 
-                if kind == "on_chat_model_stream":
-                    
-                    node_name = event["name"]
-                    
-                    if node_name in ("generate_answer", "generate_synthesized_answer", "handle_chat"):
-                    
-                        chunk = event["data"]["chunk"]
-                        if chunk.content:
-                            yield f"data: {json.dumps(chunk.content)}\n\n"
-                            
-                # You can uncomment this to see the agent's "thoughts"
-                # if kind == "on_chain_end":
-                #    if event["name"] in ("rewrite_query", "classify_query"):
-                #        yield f"event: log\ndata: {json.dumps(event['data']['output'])}\n\n"
+                event_type = event["event"]
+                
+                # This is the event that contains the streamed tokens
+                if event_type == "on_chat_model_stream":
+                    chunk = event["data"]["chunk"]
+                    # chunk is an AIMessageChunk
+                    if chunk.content:
+                        # Yield the token content
+                        print(chunk.content, end="", flush=True) # Print to server console
+                        yield chunk.content
+                
+                # You can uncomment this to see all graph events
+                # else:
+                #    print(f"--- Event: {event_type} | Data: {event['data']} ---")
 
-
-            yield "event: end\ndata: [END]\n\n"
+            print("\n--- Stream complete ---")
             
         except Exception as e:
-            print(f"Error in stream: {e}")
-            yield f"event: error\ndata: {json.dumps(str(e))}\n\n"
+            print(f"--- STREAM ERROR: {e} ---")
+            yield f"\n\nStream error: {e}"
 
-    return StreamingResponse(event_stream(), media_type="text/event-stream")
+    # 5. Return the streaming response
+    return StreamingResponse(event_stream(), media_type="text/plain")
 
 if __name__ == "__main__":
+    # Run the server
+    print("--- Starting FastAPI server... ---")
     uvicorn.run(app, host="0.0.0.0", port=8000)
