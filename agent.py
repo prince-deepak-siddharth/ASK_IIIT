@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGoogleGenerativeAI(
+chatbot = ChatGoogleGenerativeAI(
     model="gemini-3.6-flash",
     temperature=0
 )
