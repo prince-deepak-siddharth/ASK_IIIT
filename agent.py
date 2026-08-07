@@ -6,6 +6,7 @@ from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.documents import Document
 from langgraph.graph import StateGraph, END
 # --- CHANGE 1: IMPORT REDIS AND REDISSAVER ---
@@ -18,13 +19,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    temperature=0,  
-) 
-classification_llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    temperature=0.7,
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3.6-flash",
+    temperature=0
+)
+classification_llm =ChatGoogleGenerativeAI(
+    model="gemini-3.6-flash",
+    temperature=0.7
 )
 
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L12-v2") 
