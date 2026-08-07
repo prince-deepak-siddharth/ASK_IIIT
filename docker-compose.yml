@@ -9,3 +9,4 @@ services:
     volumes:
       # Mount vectorstore so updates persist (optional)
       - ./vectorstore:/app/vectorstore
+      - ~/.cache/huggingface:/root/.cache/huggingface

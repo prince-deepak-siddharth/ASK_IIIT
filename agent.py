@@ -1,5 +1,6 @@
 import os
 from typing import TypedDict, Annotated, List, Literal
+# pyrefly: ignore [missing-import]
 from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
@@ -19,12 +20,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-chatbot = ChatGroq(
-    model="llama-3.3-70b-versatile",
+main_llm = ChatGroq(
+    model="llama-3.1-8b-instant",
     temperature=0,  
 ) 
 classification_llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
+    model="llama-3.1-8b-instant",
     temperature=0.7,
 )
 
@@ -120,7 +121,7 @@ def handle_chat_node(state: AgentState) -> dict:
         ("system", "You are a helpful college assistant. Answer the user's question based on the chat history. Be conversational."),
         ("user", "Here is the chat history (including my last question):\n{chat_history}\n\nNow, please provide a conversational answer.")
     ])
-    generation_chain = prompt | chatbot | StrOutputParser()
+    generation_chain = prompt | main_llm | StrOutputParser()
     answer = generation_chain.invoke({"chat_history": chat_history})
 
     print(f"--- HANDLE_CHAT generated answer: {answer} ---")
@@ -154,7 +155,7 @@ def generate_answer_node(state: AgentState) -> dict:
         ("user", "Context:\n{context}\n\nQuestion:\n{query}")
     ])
     
-    generation_chain = prompt | chatbot | StrOutputParser()
+    generation_chain = prompt | main_llm | StrOutputParser()
     answer = generation_chain.invoke({"context": context_str, "query": query})
     
     sources = []
@@ -176,15 +177,32 @@ def decompose_query_node(state: AgentState) -> dict:
     print("---NODE: DECOMPOSE_QUERY---")
     query = state["rewritten_query"]
     prompt = ChatPromptTemplate.from_template(
-        """You are a query decomposition assistant...
+        """You are a query decomposition assistant. Break down the query into smaller sub-queries.
         Query: {query}
-        Respond with a JSON object..."""
+        Respond ONLY with a JSON object in the following format:
+        {{
+            "queries": ["sub_query_1", "sub_query_2"]
+        }}"""
     )
     parser = JsonOutputParser()
     decomposition_chain = prompt | classification_llm | parser
-    result = decomposition_chain.invoke({"query": query})
-    print(f"--- Sub-queries: {result['queries']} ---")
-    return {"sub_queries": result['queries']}
+    try:
+        result = decomposition_chain.invoke({"query": query})
+        if isinstance(result, dict) and "queries" in result:
+            queries = result["queries"]
+        elif isinstance(result, list):
+            queries = result
+        else:
+            queries = [query]
+    except Exception as e:
+        print(f"Decomposition failed: {e}")
+        queries = [query]
+        
+    if not isinstance(queries, list):
+        queries = [query]
+        
+    print(f"--- Sub-queries: {queries} ---")
+    return {"sub_queries": queries}
 
 def retrieve_multi_docs_node(state: AgentState) -> dict:
     print("---NODE: RETRIEVE_DOCS (MULTI)---")
@@ -222,7 +240,7 @@ def generate_synthesized_answer_node(state: AgentState) -> dict:
         ))
     ])
     
-    generation_chain = prompt |chatbot | StrOutputParser()
+    generation_chain = prompt | main_llm | StrOutputParser()
     answer = generation_chain.invoke({"context": context_str, "query": query})
     
     sources = []
