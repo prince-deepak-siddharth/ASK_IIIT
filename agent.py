@@ -120,7 +120,7 @@ def handle_chat_node(state: AgentState) -> dict:
         ("system", "You are a helpful college assistant. Answer the user's question based on the chat history. Be conversational."),
         ("user", "Here is the chat history (including my last question):\n{chat_history}\n\nNow, please provide a conversational answer.")
     ])
-    generation_chain = prompt | llm | StrOutputParser()
+    generation_chain = prompt | chatbot | StrOutputParser()
     answer = generation_chain.invoke({"chat_history": chat_history})
 
     print(f"--- HANDLE_CHAT generated answer: {answer} ---")
@@ -154,7 +154,7 @@ def generate_answer_node(state: AgentState) -> dict:
         ("user", "Context:\n{context}\n\nQuestion:\n{query}")
     ])
     
-    generation_chain = prompt | llm | StrOutputParser()
+    generation_chain = prompt | chatbot | StrOutputParser()
     answer = generation_chain.invoke({"context": context_str, "query": query})
     
     sources = []
@@ -222,7 +222,7 @@ def generate_synthesized_answer_node(state: AgentState) -> dict:
         ))
     ])
     
-    generation_chain = prompt | llm | StrOutputParser()
+    generation_chain = prompt |chatbot | StrOutputParser()
     answer = generation_chain.invoke({"context": context_str, "query": query})
     
     sources = []
