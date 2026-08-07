@@ -19,13 +19,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-chatbot = ChatGoogleGenerativeAI(
-    model="gemini-3.6-flash",
-    temperature=0
-)
-classification_llm =ChatGoogleGenerativeAI(
-    model="gemini-3.6-flash",
-    temperature=0.7
+chatbot = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0,  
+) 
+classification_llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0.7,
 )
 
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L12-v2") 
