@@ -21,12 +21,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 main_llm = ChatGroq(
-    model="llama-3.1-8b-instant",
-    temperature=0,  
+    model="openai/gpt-oss-120b",
+    temperature=0,
+    stream=True
 ) 
 classification_llm = ChatGroq(
-    model="llama-3.1-8b-instant",
+    model="openai/gpt-oss-120b",
     temperature=0.7,
+    stream=True
 )
 
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L12-v2") 
