@@ -452,8 +452,21 @@ Judge / answer models are set with `EVAL_JUDGE_MODEL` (default `openai/gpt-oss-1
 
 **Takeaways**
 - The full pipeline gives the best ranking quality (MRR 0.679, Hit@1 0.588). BM25 alone is close, and on Hit@5 it ties the full pipeline at 0.800.
-- Dense retrieval with the current MiniLM embedder is the weakest component (Hit@5 0.54). Reranking improves it (Hit@1 0.26 → 0.45) but cannot recover chunks it never retrieved. A stronger embedding model (e.g. `bge-base`, `e5`) is the most promising next step.
+- MiniLM dense-only retrieval had the lowest Hit@5 (0.538). Reranking raised its Hit@1 from 0.263 to 0.450.
 - Reranking costs ~0.5 s per query on CPU.
+
+**BGE retrieval benchmark** — nine variants evaluated on 80 development questions and 56 holdout questions, with duplicate questions and shared source pages excluded across splits. Both embedding indexes used the same 4,239 chunks.
+
+| Hybrid configuration | Dev MRR@5 | Dev Hit@5 | Holdout MRR@5 | Holdout Hit@5 | Holdout CPU ms/query |
+|---|---|---|---|---|---|
+| MiniLM embeddings + MiniLM reranker (baseline) | 0.679 | 80.0% | 0.629 | 71.4% | 603 |
+| BGE base embeddings + MiniLM reranker | 0.672 | 80.0% | **0.657** | 76.8% | 632 |
+| BGE base embeddings + BGE base reranker | 0.704 | **85.0%** | 0.631 | **78.6%** | — |
+| BGE base embeddings + BGE base reranker, BM25 weight 1.5, 2.0, or 3.0, pool 30 | **0.705** | 82.5% | 0.640 | **78.6%** | — |
+
+BGE embeddings with the MiniLM reranker achieved the highest holdout MRR@5. The BGE reranker put a relevant chunk in the top five most often. The three BM25 weights admitted the same candidates and tied. The four BGE reranker variants shared scores during evaluation, with a combined holdout time of 6.66 s/query.
+
+Run the benchmark with `python -m evaluation.eval_improvements` once both embedding indexes are available. [All nine variants and timings](evaluation/results/improvements.md) · [Raw results](evaluation/results/improvements.json)
 
 **Answer quality** — end-to-end (hybrid + rerank retrieval, k=4 → `gpt-oss-20b` answer → `gpt-oss-120b` judge), 50 questions, scores 1–5:
 

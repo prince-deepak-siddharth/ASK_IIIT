@@ -62,6 +62,31 @@ def build_chunks() -> list[Document]:
     return chunks
 
 
+def make_embeddings(model_name: str = EMBED_MODEL):
+    """bge models need an instruction prefix on *queries* (not passages)."""
+    kwargs = {}
+    if "bge" in model_name.lower():
+        kwargs["query_encode_kwargs"] = {
+            "normalize_embeddings": True,
+            "prompt": "Represent this sentence for searching relevant passages: ",
+        }
+    return HuggingFaceEmbeddings(model_name=model_name, encode_kwargs={"normalize_embeddings": True}, **kwargs)
+
+
+def reindex(src_dir: str, out_dir: str, model_name: str):
+    """Re-embed the *same* chunks with another model (chunk ids stay identical, so test sets remain valid)."""
+    import shutil
+    docs = []
+    with open(os.path.join(src_dir, "chunks.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            docs.append(Document(page_content=row["page_content"], metadata=row["metadata"]))
+    os.makedirs(out_dir, exist_ok=True)
+    shutil.copy(os.path.join(src_dir, "chunks.jsonl"), os.path.join(out_dir, "chunks.jsonl"))
+    FAISS.from_documents(docs, make_embeddings(model_name)).save_local(out_dir)
+    print(f"Re-embedded {len(docs)} chunks with {model_name} -> {out_dir}")
+
+
 def main():
     chunks = build_chunks()
     print(f"Built {len(chunks)} chunks")
@@ -71,10 +96,19 @@ def main():
         for c in chunks:
             f.write(json.dumps({"page_content": c.page_content, "metadata": c.metadata}) + "\n")
 
-    embeddings = HuggingFaceEmbeddings(model_name=EMBED_MODEL, encode_kwargs={"normalize_embeddings": True})
+    embeddings = make_embeddings(EMBED_MODEL)
     FAISS.from_documents(chunks, embeddings).save_local(INDEX_DIR)
     print(f"Saved FAISS index + chunks to {INDEX_DIR}")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reindex-from", help="existing index dir whose chunks.jsonl is re-embedded")
+    ap.add_argument("--out", default=INDEX_DIR)
+    ap.add_argument("--model", default=EMBED_MODEL)
+    a = ap.parse_args()
+    if a.reindex_from:
+        reindex(a.reindex_from, a.out, a.model)
+    else:
+        main()

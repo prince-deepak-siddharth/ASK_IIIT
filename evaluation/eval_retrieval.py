@@ -6,6 +6,7 @@ Writes evaluation/results/retrieval.md and .json
 import argparse
 import json
 import os
+import re
 import time
 
 from evaluation.metrics import aggregate
@@ -24,6 +25,10 @@ CONFIGS = {
 def load_testset(path: str) -> list[dict]:
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
+
+
+def question_key(question: str) -> str:
+    return re.sub(r"\W+", " ", question.casefold()).strip()
 
 
 def main():

@@ -13,11 +13,11 @@ from typing import Callable, Optional
 
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
-from langchain_huggingface import HuggingFaceEmbeddings
 
-from ask_iiit.rag.config import CHUNKS_FILE, EMBED_MODEL, INDEX_DIR
+from ask_iiit.rag.config import DEFAULT_RERANK_MODEL, EMBED_MODEL, INDEX_DIR
+from ask_iiit.rag.indexing import make_embeddings
 
-RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_RERANKERS: dict = {}  # shared cache so clones/configs reuse loaded models
 
 
 @dataclass(frozen=True)
@@ -32,6 +32,7 @@ class RetrievalConfig:
     rrf_k: int = 60
     dense_weight: float = 1.0
     bm25_weight: float = 1.0
+    rerank_model: str = DEFAULT_RERANK_MODEL
 
 
 def _tokenize(text: str) -> list[str]:
@@ -40,14 +41,14 @@ def _tokenize(text: str) -> list[str]:
 
 class AdvancedRetriever:
     def __init__(self, index_dir: str = INDEX_DIR, config: Optional[RetrievalConfig] = None,
-                 expand_fn: Optional[Callable[[str], list[str]]] = None):
+                 expand_fn: Optional[Callable[[str], list[str]]] = None, *,
+                 embed_model: str = EMBED_MODEL):
         from rank_bm25 import BM25Okapi
 
         self.config = config or RetrievalConfig()
         self.expand_fn = expand_fn
-        self._reranker = None
 
-        embeddings = HuggingFaceEmbeddings(model_name=EMBED_MODEL, encode_kwargs={"normalize_embeddings": True})
+        embeddings = make_embeddings(embed_model)
         self.db = FAISS.load_local(index_dir, embeddings, allow_dangerous_deserialization=True)
 
         self.docs: list[Document] = []
@@ -67,10 +68,11 @@ class AdvancedRetriever:
     # -- stages ---------------------------------------------------------------
     @property
     def reranker(self):
-        if self._reranker is None:
+        name = self.config.rerank_model
+        if name not in _RERANKERS:
             from sentence_transformers import CrossEncoder
-            self._reranker = CrossEncoder(RERANK_MODEL)
-        return self._reranker
+            _RERANKERS[name] = CrossEncoder(name)
+        return _RERANKERS[name]
 
     def _dense(self, query: str) -> list[int]:
         hits = self.db.similarity_search(query, k=self.config.fetch_k)
@@ -90,6 +92,10 @@ class AdvancedRetriever:
 
     def _by_id(self, cid: int) -> Document:
         return self.docs[cid]  # chunk_id == position in self.docs
+
+    def score_candidates(self, query: str, candidates: list[int]):
+        pairs = [(query, self._by_id(cid).metadata["raw_text"]) for cid in candidates]
+        return self.reranker.predict(pairs)
 
     # -- public API -----------------------------------------------------------
     def retrieve_ids(self, query: str) -> list[int]:
@@ -111,7 +117,7 @@ class AdvancedRetriever:
 
         if c.use_rerank and candidates:
             candidates = candidates[: c.rerank_top_n]
-            scores = self.reranker.predict([(query, self._by_id(i).metadata["raw_text"]) for i in candidates])
+            scores = self.score_candidates(query, candidates)
             candidates = [i for _, i in sorted(zip(scores, candidates), key=lambda t: t[0], reverse=True)]
         return candidates[: c.k]
 
