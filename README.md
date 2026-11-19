@@ -363,6 +363,10 @@ python apps/api.py   # or: make api
 ```
 Open → `http://localhost:8000/docs` (Swagger UI)
 
+**Streamlit Community Cloud**
+
+Select `apps/streamlit_app.py` as the main file. In the app's secrets settings, add `GROQ_API_KEY` as a top-level key.
+
 ---
 
 ## Docker Deployment

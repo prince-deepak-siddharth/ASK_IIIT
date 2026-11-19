@@ -1,8 +1,17 @@
-import streamlit as st
-from ask_iiit.agent import chatbot, classification_llm 
-from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
-import uuid
 import asyncio
+import sys
+import uuid
+from pathlib import Path
+
+import streamlit as st
+from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
+
+# Streamlit can load this script with only apps/ on the import path.
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from ask_iiit.agent import chatbot, classification_llm
 
 # --- CSS STYLING ---
 # Define a CSS class for all assistant messages
