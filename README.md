@@ -455,7 +455,16 @@ Judge / answer models are set with `EVAL_JUDGE_MODEL` (default `openai/gpt-oss-1
 - Dense retrieval with the current MiniLM embedder is the weakest component (Hit@5 0.54). Reranking improves it (Hit@1 0.26 → 0.45) but cannot recover chunks it never retrieved. A stronger embedding model (e.g. `bge-base`, `e5`) is the most promising next step.
 - Reranking costs ~0.5 s per query on CPU.
 
-**Answer quality** (LLM judge, 1–5) — smoke test on the first 5 questions only: faithfulness 5.0, correctness 5.0, context relevance 5.0, retrieval hit@4 0.8. Run `python -m evaluation.eval_generation --limit 50` for a meaningful number.
+**Answer quality** — end-to-end (hybrid + rerank retrieval, k=4 → `gpt-oss-20b` answer → `gpt-oss-120b` judge), 50 questions, scores 1–5:
+
+| Metric | Score |
+|---|---|
+| Faithfulness (answer supported by context) | 4.94 / 5 |
+| Answer correctness (vs. reference) | 4.22 / 5 |
+| Context relevance | 4.54 / 5 |
+| Retrieval Hit@4 | 74% |
+
+Answers are almost never hallucinated (faithfulness 4.94). The weaker spot is retrieval: when the right chunk isn't in the top 4, correctness drops. Raw per-question results are in `evaluation/results/`.
 
 > **Caveat:** the questions are LLM-generated from the chunks, so they share wording with the source text. This favors lexical (BM25) retrieval and likely overstates all scores. Review `evaluation/testset.jsonl` by hand and add real student questions before drawing firm conclusions.
 

@@ -1,0 +1,511 @@
+{
+  "summary": {
+    "n": 50,
+    "retrieval_hit@4": 0.74,
+    "faithfulness": 4.94,
+    "answer_correctness": 4.22,
+    "context_relevance": 4.54
+  },
+  "rows": [
+    {
+      "question": "What is the maximum duration allowed for completing a Master's programme at IIITDM Jabalpur, regardless of the student's category?",
+      "answer": "The maximum duration allowed for completing a Master’s programme at IIITDM Jabalpur, regardless of the student’s category, is **4 years**.",
+      "reference": "The maximum duration for completing a Master's programme is 4 years.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the 4‑year maximum duration, which is directly supported by the retrieved context and matches the reference answer."
+    },
+    {
+      "question": "Which lab experiment in the B.Tech B.Des syllabus involves preparing a spur gear, and on which machine is it performed?",
+      "answer": "The lab experiment that involves preparing a spur gear is **Experiment 8**.  \nIt is carried out on a **horizontal milling machine**.",
+      "reference": "The experiment is \"learn operations on horizontal milling machine and prepare a Spur Gear,\" which is performed on a horizontal milling machine.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer correctly states that experiment 8 involves preparing a spur gear and is done on a horizontal milling machine, which is directly supported by the retrieved context and matches the reference answer."
+    },
+    {
+      "question": "According to the Ph.D. Manual, how many months does a doctoral candidate have to submit their thesis after the open seminar, and what happens if this deadline is missed?",
+      "answer": "According to the Ph.D. Manual, a doctoral candidate must submit their thesis **within three months** of giving the open seminar.  \nIf the candidate fails to meet this three‑month deadline, the manual requires that the candidate **give the open seminar again** before they can proceed with thesis submission.",
+      "reference": "A student must submit the thesis within three months of the open seminar; if they fail to do so, they must give the open seminar again.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer restates the three‑month deadline and the requirement to repeat the open seminar if missed, all directly supported by the provided context."
+    },
+    {
+      "question": "Which paper authored by Milan Kapoor, Aparna Dutta, Avinash Sahu, Sangeeta Pandit, and Ayushi Vats received the Distinguished Paper Award at the 10th International Conference on Research into Design (ICoRD’25)?",
+      "answer": "The paper titled **“Tendu Leaf in Central India”** (paper ID 1183) authored by Milan Kapoor, Aparna Dutta, Avinash Sahu, Sangeeta Pandit, and Ayushi Vats received the Distinguished Paper Award at the 10th International Conference on Research into Design (ICoRD’25).",
+      "reference": "The paper titled \"Tendu Leaf in Central India\" (paper ID 1183) was awarded the Distinguished Paper Award at the 10th International Conference on Research into Design (ICoRD’25).",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer exactly matches the reference and is fully supported by the provided context."
+    },
+    {
+      "question": "When and where was the International Conference on Recent Development on Materials, Reliability, Safety and Environmental Issues (IMRSE–2021) held, where the paper by Sen V. and Patel S. was accepted?",
+      "answer": "The International Conference on Recent Development on Materials, Reliability, Safety and Environmental Issues (IMRSE‑2021) was held at **Dr. B R Ambedkar National Institute of Technology, Jalandhar, Punjab** from **25 to 27 June 2021**.",
+      "reference": "The conference was held from 25‑27 June 2021 in Jalandhar, Punjab.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer’s date and venue are directly supported by the provided context and match the reference answer."
+    },
+    {
+      "question": "What is the advertisement number and date for the recruitment of Associate Professor and Professor positions?",
+      "answer": "From the material you supplied, the only recruitment advertisement that is explicitly linked to **Associate Professor** posts is:\n\n| Position | Advertisement No. | Date (if given) |\n|----------|-------------------|-----------------|\n| Associate Professor (Physics) | 04/2020 | Not specified in the excerpt |\n| Associate Professor (Mathematics) | 04/2020 | Not specified in the excerpt |\n\nNo advertisement number or date for a **Professor**‑level recruitment is mentioned in the context you provided. If you need that information, you may need to consult a more complete source or the official recruitment portal.",
+      "reference": "Advertisement No. 04/2020, dated 24/12/2020.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 3,
+      "reason": "The answer accurately reflects what is in the excerpt (no date, no professor ad), but it does not provide the correct advertisement number and date required by the reference answer, and the context only partially contains the needed information."
+    },
+    {
+      "question": "Which software tool is listed alongside VHDL and Verilog in the curriculum?",
+      "answer": "The curriculum lists **Tanner Tool (Tspice)** alongside VHDL and Verilog.",
+      "reference": "Tanner Tool (Tspice) is listed together with VHDL and Verilog.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states that Tanner Tool (Tspice) is listed with VHDL and Verilog, which is directly supported by the provided context."
+    },
+    {
+      "question": "What is the email address of the coordinator of Samvaad – The Literature & Quizzing Society Club?",
+      "answer": "The coordinator’s email address is **21bec070@iiitdmj.ac.in**.",
+      "reference": "The coordinator's email address is 21bec070@iiitdmj.ac.in.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer directly cites the coordinator's email found in the provided context and matches the reference answer."
+    },
+    {
+      "question": "What is the Impact Factor (JCC) and NAAS Rating of the journal mentioned in the passage?",
+      "answer": "The passage lists the following metrics for the journal:\n\n- **Impact Factor (JCC):** 4.5675  \n- **NAAS Rating:** 2.67",
+      "reference": "The Impact Factor (JCC) is 4.7985 and the NAAS Rating is 3.17.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 5,
+      "reason": "The answer’s numbers appear in the retrieved context, so it is faithful and the context is relevant, but the values (4.5675 and 2.67) do not match the reference answer (4.7985 and 3.17)."
+    },
+    {
+      "question": "What are the three research groups listed under the Computer Science Department at IIITDM Jabalpur?",
+      "answer": "The three research groups listed under the Computer Science Department at IIITDM Jabalpur are:\n\n1. **Image Processing and Computer Vision**  \n2. **IoT and Embedded Systems**  \n3. **Machine Intelligence**",
+      "reference": "Image Processing and Computer Vision, IoT and Embedded Systems, and Machine Intelligence.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the three groups listed in the retrieved context and contains no unsupported claims."
+    },
+    {
+      "question": "According to the B.Tech B.Des syllabus, how many hours are allocated to the topic \"Material Removal Processes\"?",
+      "answer": "According to the B.Tech/B.Des syllabus, the topic **“Material Removal Processes”** is allocated **8 hours**.",
+      "reference": "The syllabus allocates 08 hours (08H) to Material Removal Processes.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states 8 hours, directly supported by the retrieved context mentioning Material Removal Processes: [08H]."
+    },
+    {
+      "question": "Which award did Dr. Manoj Singh Parihar receive from The Institution of Electronics and Telecommunications Engineers (IETE) for the year 2024?",
+      "answer": "Dr. Manoj Singh Parihar received the **IETE‑Smt. Ranjana Pal Memorial Award** from The Institution of Electronics and Telecommunications Engineers (IETE) for the year 2024.",
+      "reference": "Dr. Manoj Singh Parihar was awarded the IETE‑Smt. Ranjana Pal Memorial Award for the year 2024.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the reference and is fully supported by the provided context."
+    },
+    {
+      "question": "From which university did the individual receive their PhD in Signal Processing, and in what year?",
+      "answer": "The individual earned their PhD in Signal Processing from **Thapar University, Patiala** in **2007**.",
+      "reference": "They earned their PhD in Signal Processing from Thapar University, Patiala in 2007.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer exactly matches the information about the PhD university and year present in the retrieved context."
+    },
+    {
+      "question": "What semester categories are listed under the 'Undergraduate Courses / DS' section on the IIITDMJ courses page?",
+      "answer": "Under the **“Undergraduate Courses / DS”** section, the following semester categories are listed:\n\n1. **Sem – I**  \n2. **Sem – III**  \n3. **Sem – III / OE**  \n4. **Sem – V**  \n5. **Sem – V / OE**",
+      "reference": "The DS section includes Sem – I, Sem – III, Sem – III / OE, Sem – V, and Sem – V / OE.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the categories shown in the retrieved context and aligns with the reference answer."
+    },
+    {
+      "question": "What is the minimum required CPI from the Ph.D. coursework, and what consequence does a student face if this CPI is not achieved?",
+      "answer": "The minimum required CPI for Ph.D. coursework is **7.0**.  \nIf a student fails to achieve a CPI of 7.0, their academic program will be **automatically dropped**.",
+      "reference": "The minimum required CPI is 7.0. If a student fails to achieve a CPI of 7.0, his academic program will be automatically dropped.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the reference and is fully supported by the provided context."
+    },
+    {
+      "question": "What is the ISBN of the Springer book titled “Machine Vision and Augmented Intelligence: Theory and Applications” published in 2021?",
+      "answer": "The ISBN for the Springer book **“Machine Vision and Augmented Intelligence: Theory and Applications”** (published in 2021) is:\n\n**978‑981‑16‑5077‑2**",
+      "reference": "The ISBN of the book is 978-981-16-5077-2.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the ISBN found in the provided context and matches the reference answer."
+    },
+    {
+      "question": "Through which programs can foreign nationals be admitted to the PhD program at IIITDM Jabalpur?",
+      "answer": "Foreign nationals can be admitted to the PhD programme at IIITDM Jabalpur only under the **FULL‑TIME without Institute Financial Support** category.  Within this category the institute offers admission through:\n\n1. **Government / Semi‑Government Fellowship Awards (FA)** – e.g., MeitY, CSIR, UGC, DAE, DST, DBT, NBHM, etc.  \n2. **Sponsored Candidate (SW)** – candidates who bring their own sponsorship.  \n3. **Quality Improvement Program (QIP)** – a special scheme for quality‑enhancement projects.\n\nThese are the only programmes under which foreign nationals may be admitted to the PhD programme.",
+      "reference": "Foreign nationals can be admitted through the Study in India Program, the DASA scheme, or Institute level counselling.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 4,
+      "reason": "The system answer accurately reflects the retrieved context but does not match the reference answer’s key facts, while the context does contain relevant admission category information."
+    },
+    {
+      "question": "What is the listed PhD course for the Department of Electronics and Communication Engineering (ECE) in Semester II?",
+      "answer": "I’m sorry, but the provided context does not contain any information about a PhD course for the Department of Electronics and Communication Engineering (ECE) in Semester II.",
+      "reference": "PhD Courses / ECE / Sem-II / OE",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 2,
+      "reason": "The answer correctly states the context lacks the info (faithful), but it fails to provide the known answer (OE), so answer correctness is low and the context is not relevant to the question."
+    },
+    {
+      "question": "What was the role of the organizer for the International Conference on Machine Vision and Augmented Intelligence (MAI) held at IIITDM Jabalpur in March 2022?",
+      "answer": "The organizer’s role for the International Conference on Machine Vision and Augmented Intelligence (MAI) held at IIITDM Jabalpur in March 2022 was **Convener**.",
+      "reference": "The organizer served as the Convener.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the organizer was the Convener, which is directly supported by the retrieved context."
+    },
+    {
+      "question": "What is the roll number of Alex Jose Dennis in the Bachelor of Design batch of 2018 at IIITDM Jabalpur?",
+      "answer": "The roll number of **Alex Jose Dennis** in the Bachelor of Design (B.Des) batch of 2018 at IIITDM Jabalpur is **2018505**.",
+      "reference": "Alex Jose Dennis has the roll number 2018505.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the roll number 2018505, which is directly supported by the retrieved context and matches the reference answer."
+    },
+    {
+      "question": "What percentage of the total evaluation does the Mid-Term exam constitute in the Cyber Security course described?",
+      "answer": "In the **Cyber Security** course (Course Code CS682), the Mid‑Term exam accounts for **20 %** of the total evaluation.",
+      "reference": "The Mid-Term exam accounts for 20% of the total evaluation.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the Mid-Term weight as 20% and this is directly supported by the provided course evaluation details."
+    },
+    {
+      "question": "What is the title of the paper authored by H. Gupta, H. Singh, A. Kumar and A. Vishwakarma presented at CAPS 2021?",
+      "answer": "The paper is titled **“Pixel Corrected Adaptive Conductance Function based Diffusion Filter and Image Denoising using Bi‑dimensional Empirical Mode Decomposition.”**",
+      "reference": "Pixel Corrected Adaptive Conductance Function based Diffusion Filter and Image Denoising using Bi-dimensional Empirical Mode Decomposition.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer exactly matches the title present in the retrieved context and aligns with the reference answer."
+    },
+    {
+      "question": "What are the four categories of major recommendations that may be made to the Board of Governors according to the passage?",
+      "answer": "According to the passage, the Board of Governors may receive **four** broad categories of major recommendations:\n\n1. **Measures to improve the standard of teaching, training and research.**  \n2. **Institution of chairs, fellowships, scholarships, studentships, free‑ships, medals, prizes and other related matters.**  \n3. **Establishment or abolition of departments or centres.**  \n4. **Bye‑laws covering the academic functioning of the institute** – including discipline, residence, admissions, examinations, award of fellowships and studentships, free‑ships concessions, attendance, and other related matters.",
+      "reference": "The recommendations cover (a) measures for improvement of the standard of teaching, training and research; (b) institution of chairs, fellowships, scholarships, studentships, free‑ships, medals and prizes and related matters; (c) establishment or abolition of departments or centres; and (d) bye‑laws concerning academic functioning, discipline, residence, admissions, examinations, awards of fellowships and studentships, free‑ship concessions, attendance and related matters.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer exactly mirrors the four categories listed in the passage and the retrieved context, matching the reference answer."
+    },
+    {
+      "question": "What research specialization areas are listed for IIITDM Jabalpur?",
+      "answer": "The research specialization areas mentioned for IIITDM Jabalpur are:\n\n1. **Impacts, Probabilistic Design, Composite**  \n2. **Machining, Surface Engineering, Tribology, Corrosion**  \n3. **Image Processing, Digital Watermarking, and Machine Learning**  \n4. **Memory Design, VLSI System Design**",
+      "reference": "The listed specialization areas are Image Processing, Digital Watermarking, and Machine Learning.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 2,
+      "context_relevance": 5,
+      "reason": "All listed items are present in the context, but the answer adds extra specializations not required by the reference answer."
+    },
+    {
+      "question": "Who are the authors of the 2012 article titled \"A Comparative Study of Human Thermal Face Recognition Based on HaarWavelet Transform and Local Binary Pattern\"?",
+      "answer": "The 2012 article titled **“A Comparative Study of Human Thermal Face Recognition Based on HaarWavelet Transform and Local Binary Pattern”** was authored by:\n\n- **Debotosh Bhattacharjee**  \n- **Ayan Seal**  \n- **Suranjan Ganguly**  \n- **Mita Nasipuri**  \n- **Dipak Kumar Basu**",
+      "reference": "The authors are Debotosh Bhattacharjee, Ayan Seal, Suranjan Ganguly, Mita Nasipuri, and Dipak Kumar Basu.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer lists exactly the authors found in the retrieved context and matches the reference answer."
+    },
+    {
+      "question": "What is the extended deadline for receiving the tender submissions mentioned in the invitation dated 27.08.2015?",
+      "answer": "",
+      "reference": "The extended deadline is 26 Oct 2015 before 03:00 pm.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 2,
+      "reason": "The empty answer contains no claims, so it is vacuously faithful, but it does not provide the correct deadline and the retrieved context does not clearly include the required date."
+    },
+    {
+      "question": "What is the evaluation scheme for the B.Des IV semester course Communication Design 2 (subject code DS2012)?",
+      "answer": "I’m sorry, but I don’t have the evaluation scheme for the B.Des IV semester course Communication Design 2 (subject code DS2012) in the provided context.",
+      "reference": "Quiz I 15%, Midterm 30%, Quiz II 15%, and End term 40%.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 1,
+      "reason": "The answer truthfully says the information is missing (faithful), but it does not provide the correct evaluation scheme and the retrieved context does not contain the needed details."
+    },
+    {
+      "question": "Which city hosted the World Congress in Engineering and Computer Science 2017 where Kanchanlata Kashyap, Manish Bajpai, and Pritee Khanna presented their paper on Fractional Order Differential based Breast Tissues Density Classification?",
+      "answer": "The World Congress in Engineering and Computer Science 2017 was hosted in **San Francisco, USA**.",
+      "reference": "The conference was held in San Francisco, USA.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The context explicitly states the conference was held in San Francisco, USA, matching the system answer and reference."
+    },
+    {
+      "question": "How many hours are allocated to the Cybersecurity Lab in the B.Tech B.Des syllabus?",
+      "answer": "I’m sorry, but I don’t have information on the hours allocated to a Cybersecurity Lab in the B.Tech/B.Des syllabus based on the context provided.",
+      "reference": "The Cybersecurity Lab is allocated 32 hours.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 1,
+      "reason": "The answer honestly states no information, which is faithful, but it does not provide the correct 32‑hour figure, and the retrieved context lacks that data."
+    },
+    {
+      "question": "Which peripheral chips are listed in Module 4 of the Interfacing of 8085 topic?",
+      "answer": "The peripheral chips mentioned in Module 4 of the **Interfacing of 8085** topic are:\n\n- **8255** – Programmable Peripheral Interface (PPI)  \n- **8155** – Programmable Peripheral Interface (PPI) with additional features  \n- **8279** – Keyboard/Display Interface (KDI)  \n- **8259** – Programmable Interrupt Controller (PIC)  \n\nThese chips are referenced in the module’s discussion of control‑word structures and interfacing instructions.",
+      "reference": "The chips mentioned are 8255, 8155, 8279, and 8259.",
+      "retrieval_hit": true,
+      "faithfulness": 2,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly lists the four chips, matching the reference, and the context provides them, but the added descriptions are not supported by the retrieved context, reducing faithfulness."
+    },
+    {
+      "question": "What academic departments are listed for IIITDM Jabalpur?",
+      "answer": "Based on the information provided, the only academic department explicitly mentioned for IIITDM Jabalpur is the **Computer Science department**.  \n\nIn the navigation menu, the department’s academic programmes are listed under the “Programs” section as:\n\n- **B.Tech.** (Bachelor of Technology)  \n- **M.Tech.** (Master of Technology)  \n- **Ph.D.** (Doctor of Philosophy)  \n\nNo other academic departments are referenced in the supplied context.",
+      "reference": "The departments listed are Computer Science & Engineering (CSE), Electronics & Communication Engineering (ECE), Design (Des), Mechanical Engineering (ME), Natural Sciences (NS), and Liberal Arts (LA).",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 2,
+      "reason": "The answer is fully supported by the given CS‑only context but contradicts the reference list of multiple departments and the context lacks the needed department information."
+    },
+    {
+      "question": "Which programming platforms are mentioned for the lab exercises in the course description?",
+      "answer": "The course description lists the following programming platforms for the lab exercises:\n\n- **Python**  \n- **R**  \n- **Matlab**  \n- **Java**  \n\n(and other similar platforms may also be used).",
+      "reference": "The lab exercises will use programming platforms such as Python, R, Matlab, Java, and similar.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer accurately lists the platforms (Python, R, Matlab, Java) mentioned in the retrieved context and aligns with the reference answer."
+    },
+    {
+      "question": "What is the date of the Senate meeting recorded in the document titled \"Minutes of the Senate meeting held on January 11, 2006\"?",
+      "answer": "The Senate meeting recorded in that document took place on **January 11, 2006**.",
+      "reference": "The Senate meeting was held on January 11, 2006.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer directly matches the reference and is supported by the retrieved line containing the exact date."
+    },
+    {
+      "question": "According to the institute's guidelines, what are the two sub‑categories of Ph.D. candidates who are employed as professionals and do not receive an assistantship or fellowship?",
+      "answer": "According to the institute’s guidelines, the two sub‑categories of Ph.D. candidates who are employed as professionals and **do not receive an institute‑provided assistantship or fellowship** are:\n\n1. **Local professional candidates** – those who can attend all classes, labs, etc. on a regular basis while being employed in a professional establishment/organization/institute.  \n2. **Non‑local professional candidates** – those who cannot attend all classes, labs, etc. on a regular basis but are employed in a professional establishment/organization/institute approved by the Senate. Their research is carried out on a sponsored project, and they receive fellowship from that project rather than from the institute.",
+      "reference": "The first sub‑category is local candidates who can attend all classes, labs, etc., are employed as professionals, and have no residence requirement. The second sub‑category is non‑local candidates who cannot attend all classes, labs, etc., and are employed as professionals in an establishment approved by the Senate.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer accurately reflects the two sub‑categories described in the context and matches the reference answer."
+    },
+    {
+      "question": "During which month is the annual cultural festival Tarang held at PDPM IIITDM Jabalpur?",
+      "answer": "The annual cultural festival **Tarang** at PDPM IIITDM Jabalpur is held in **October**.",
+      "reference": "Tarang is held annually in the month of October.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states that Tarang is held in October, which is directly supported by the retrieved passage."
+    },
+    {
+      "question": "What are the weightages of Quiz I, Mid-Term, Quiz II, and End-Term in the evaluation scheme for the Digital Communication course (EC3011)?",
+      "answer": "For the Digital Communication course (EC3011), the evaluation scheme is weighted as follows:\n\n- **Quiz I:** 15 %  \n- **Mid‑Term:** 30 %  \n- **Quiz II:** 15 %  \n- **End‑Term:** 40 %",
+      "reference": "Quiz I carries 15%, the Mid-Term 30%, Quiz II 15%, and the End-Term 40%.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the percentages given in the retrieved context and the reference answer."
+    },
+    {
+      "question": "What is the roll number of the PG Coordinator for the Counselling Service at IIITDM Jabalpur?",
+      "answer": "The PG Coordinator for the Counselling Service at IIITDM Jabalpur has the roll number **23PLEE02**.",
+      "reference": "The PG Coordinator, Ms. Prerona Das (PhD, English), has the roll number 23PLEE02.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the roll number 23PLEE02, which is directly supported by the retrieved context and matches the reference answer."
+    },
+    {
+      "question": "What WhatsApp number is given for admission related queries?",
+      "answer": "The WhatsApp number for admission‑related queries is **626 837 1310**.",
+      "reference": "The WhatsApp number provided is 6268371310.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the WhatsApp number, which is directly supported by multiple mentions in the retrieved context."
+    },
+    {
+      "question": "What admission scheme is used for foreign nationals applying to IIITDM Jabalpur?",
+      "answer": "Foreign nationals applying to IIITDM Jabalpur are admitted through the **DASA (Direct Admission of Students Abroad)** scheme. This is the sole admission pathway for international students, and they are considered under the “Full‑time without Institute Financial Support” category (i.e., no institute‑provided assistantship).",
+      "reference": "Foreign nationals are admitted through DASA (Direct Admission of Students Abroad).",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states DASA as the scheme and all added details are supported by the retrieved context."
+    },
+    {
+      "question": "What is the admission year of Shubhangi Chaturvedi, the PhD student in the Computer Science department at IIITDM Jabalpur?",
+      "answer": "Shubhangi Chaturvedi was admitted in **2018**.",
+      "reference": "She was admitted in 2018.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the admission year 2018, which is directly supported by the retrieved student profile for Shubhangi Chaturvedi."
+    },
+    {
+      "question": "What is the email address provided for the Electronics and Communication Discipline at IIITDM Jabalpur?",
+      "answer": "I’m sorry, but I don’t have that information.",
+      "reference": "The email address is ece@iiitdmj.ac.in.",
+      "retrieval_hit": false,
+      "faithfulness": 5,
+      "answer_correctness": 1,
+      "context_relevance": 2,
+      "reason": "The answer truthfully admits lack of info (faithful), but fails to provide the correct email, and the retrieved context does not contain the needed address."
+    },
+    {
+      "question": "What is the official address of Shri Deepak Ghaisas, Chairman of BOG, as listed among the Finance Committee members of IIITDM Jabalpur?",
+      "answer": "The official address listed for Shri Deepak Ghaisas, Chairman of the Board of Governors, is:\n\n**Gencoval Strategic Services Pvt. Ltd.  \n501, Windfall, Sahar Plaza Complex,  \nAndheri, Kurla Road, Andheri (East),  \nMumbai – 400059**",
+      "reference": "501, Windfall, Sahar Plaza Complex, Andheri, Kurla Road, Andheri (East), Mumbai – 400059.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer accurately repeats the address from the provided context and matches the reference answer, with all statements supported by the retrieved text."
+    },
+    {
+      "question": "What is the title of the 2015 paper authored by Karthigan G., Mukherjee S., and Ganguli R., and in which journal and issue was it published?",
+      "answer": "The 2015 paper is titled **“Fish Inspired Biomimetic Ionic Polymer Metal Composite Pectoral Fins Using Labriform Propulsion.”**  \nIt was published in the journal **Mechanics of Advanced Materials and Structures**, **Volume 22, Issue 11** (pages 933‑944).",
+      "reference": "The paper is titled “Fish Inspired Biomimetic Ionic Polymer Metal Composite Pectoral Fins Using Labriform Propulsion,” and it was published in the journal Mechanics of Advanced Materials and Structures, Volume 22, Issue 11, pages 933‑944.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer exactly matches the information present in the provided context without adding unsupported details."
+    },
+    {
+      "question": "What is the date shown on the result document for the Assistant Professor position against Rolling Advertisement 2014/1?",
+      "answer": "The result document for the Assistant Professor position against Rolling Advertisement 2014/1 is dated **January 29, 2016**.",
+      "reference": "The result document is dated Jan 29, 2016.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer correctly states the date found in the provided context and matches the reference answer."
+    },
+    {
+      "question": "Where was the Online International Conference on Continuity, Consistency and Innovation in Applied Sciences and Humanities (ICCIASH-2021) held?",
+      "answer": "The Online International Conference on Continuity, Consistency and Innovation in Applied Sciences and Humanities (ICCIASH‑2021) was held at **St. Martin’s Engineering College in Secunderabad, India** (29‑30 July 2021).",
+      "reference": "ICCIASH-2021 was held on 29‑30 July 2021 at St. Martin's Engineering College in Secunderabad, India.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer correctly states the venue and dates, all of which are directly supported by the provided context and match the reference answer."
+    },
+    {
+      "question": "In which year was the paper titled \"Dual Band Notched Antenna for UWB MIMO Applications\" published?",
+      "answer": "The paper “Dual Band Notched Antenna for UWB MIMO Applications” was published in **2015**.",
+      "reference": "The paper was published in 2015.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The citation in the retrieved context explicitly lists the paper with the year 2015, fully supporting the answer."
+    },
+    {
+      "question": "In which journal and issue was the article titled \"Ambient pressure synthesis and magnetic properties of La[Cu3-xMnx][Mn4-yTiy]O12 (x = 0 & 1; y = 0.5 & 1) quadruple perovskite\" published?",
+      "answer": "The paper was published in **Journal of Alloys and Compounds**, **volume 875** (2021).  It appears as article 159984 in that volume; the specific issue number is not indicated in the provided citation.",
+      "reference": "It was published in the Journal of Alloys and Compounds, volume 875, article number 159984, in 2021.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer accurately reflects the citation details present in the context and matches the reference answer."
+    },
+    {
+      "question": "How many participants were selected for the GREENIVA – Biodegradable Food Container project competition, and where was the winner felicitated?",
+      "answer": "The GREENIVA – Biodegradable Food Container competition selected **1,384 participants** from top institutes across India, and the winner was felicitated at **Bharat Mandapam in New Delhi** on World Environment Day 2025.",
+      "reference": "Riya was selected among 1,384 participants from top institutes across India, and she was felicitated on World Environment Day 2025 at Bharat Mandapam in New Delhi.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The system answer accurately reflects the numbers and location stated in the retrieved context and matches the reference answer."
+    },
+    {
+      "question": "What is the BID number for the procurement of answer sheets and stationary items?",
+      "answer": "The BID number for the procurement of answer sheets and stationary items is **GEM/2024/B/5548656**.",
+      "reference": "The BID number is GEM/2024/B/5548656.",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the BID number stated in the retrieved context and aligns with the reference answer."
+    },
+    {
+      "question": "What are the components and their weightage in the evaluation scheme for the Mobile and Wireless Networks (CS8013) course in B.Tech Semester VIII?",
+      "answer": "For the **Mobile and Wireless Networks (CS8013)** course in B.Tech Semester VIII, the evaluation scheme is divided into the following components with their respective weightages:\n\n| Component   | Weightage |\n|-------------|-----------|\n| Quiz I      | 10 % |\n| Mid‑Term    | 20 % |\n| Quiz II     | 10 % |\n| End‑Term    | 40 % |\n| Project     | 20 % |\n\nThese percentages sum to 100 % of the final grade.",
+      "reference": "The evaluation scheme consists of Quiz I (10%), Mid-Term (20%), Quiz II (10%), End term (40%), and Project (20%).",
+      "retrieval_hit": true,
+      "faithfulness": 5,
+      "answer_correctness": 5,
+      "context_relevance": 5,
+      "reason": "The answer exactly matches the evaluation scheme listed in the retrieved context and the reference answer."
+    }
+  ]
+}
