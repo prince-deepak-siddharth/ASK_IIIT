@@ -335,7 +335,7 @@ Create a `.env` file:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
-# optional: AGENT_MODEL=openai/gpt-oss-20b   (Groq model used by the agent)
+# optional: AGENT_MODEL=openai/gpt-oss-120b   (default Groq model used by the agent)
 ```
 
 ### 5. Ingest PDF Documents

@@ -22,7 +22,7 @@ load_dotenv()
 from ask_iiit.rag.config import CHUNKS_FILE, LEGACY_INDEX_DIR
 
 # Groq retires models over time; override via .env (AGENT_MODEL) if this one goes away.
-AGENT_MODEL = os.getenv("AGENT_MODEL", "openai/gpt-oss-20b")
+AGENT_MODEL = os.getenv("AGENT_MODEL", "openai/gpt-oss-120b")
 
 main_llm = ChatGroq(
     model=AGENT_MODEL,
