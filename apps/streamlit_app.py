@@ -1,5 +1,5 @@
 import streamlit as st
-from agent import chatbot, classification_llm 
+from ask_iiit.agent import chatbot, classification_llm 
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage, SystemMessage
 import uuid
 import asyncio

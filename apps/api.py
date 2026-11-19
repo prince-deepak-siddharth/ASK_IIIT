@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from langchain_core.messages import HumanMessage
 
 # Import the compiled graph from your agent.py file
-from agent import chatbot 
+from ask_iiit.agent import chatbot 
 
 app = FastAPI(
     title="LangGraph RAG Chatbot Server",

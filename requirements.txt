@@ -19,3 +19,6 @@ streamlit==1.50.0
 
 # Utilities
 python-dotenv==1.2.1
+# Retrieval / evaluation
+rank-bm25==0.2.2
+pypdf

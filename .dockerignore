@@ -2,7 +2,7 @@ venv
 __pycache__
 .git
 .gitignore
-main.py
-ingest.py
-check.ipynb
+scripts
+notebooks
+evaluation
 data

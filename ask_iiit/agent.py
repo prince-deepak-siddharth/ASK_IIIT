@@ -19,19 +19,43 @@ from langgraph.graph import add_messages
 from dotenv import load_dotenv
 
 load_dotenv()
+from ask_iiit.rag.config import CHUNKS_FILE, LEGACY_INDEX_DIR
+
+# Groq retires models over time; override via .env (AGENT_MODEL) if this one goes away.
+AGENT_MODEL = os.getenv("AGENT_MODEL", "openai/gpt-oss-20b")
 
 main_llm = ChatGroq(
-    model="llama-3.1-8b-instant",
-    temperature=0,  
-) 
+    model=AGENT_MODEL,
+    temperature=0,
+    reasoning_effort="low",
+)
 classification_llm = ChatGroq(
-    model="llama-3.1-8b-instant",
+    model=AGENT_MODEL,
     temperature=0.7,
+    reasoning_effort="low",
 )
 
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L12-v2") 
-db = FAISS.load_local("vectorstore/faiss_index2", embeddings, allow_dangerous_deserialization=True)
-retriever = db.as_retriever(search_kwargs={'k': 3}) #
+
+def expand_query(query: str) -> list[str]:
+    """Multi-query expansion: paraphrases that help recall for vague questions."""
+    prompt = ChatPromptTemplate.from_template(
+        "Rewrite the question below in 2 different ways using alternative wording/synonyms, "
+        "keeping the meaning. Respond ONLY with JSON: {{\"queries\": [\"...\", \"...\"]}}\n\nQuestion: {query}"
+    )
+    result = (prompt | classification_llm | JsonOutputParser()).invoke({"query": query})
+    return [q for q in result.get("queries", []) if isinstance(q, str)]
+
+
+# Advanced pipeline: hybrid (dense + BM25) -> RRF -> cross-encoder rerank.
+# Build the index first with `python -m ask_iiit.rag.indexing`; falls back to the old plain FAISS retriever.
+if os.path.exists(CHUNKS_FILE):
+    from ask_iiit.rag import AdvancedRetriever, RetrievalConfig
+    retriever = AdvancedRetriever(config=RetrievalConfig(k=4, use_multi_query=True), expand_fn=expand_query)
+else:
+    print("!!! advanced index not found, using basic FAISS retriever. Run: python -m ask_iiit.rag.indexing !!!")
+    db = FAISS.load_local(LEGACY_INDEX_DIR, embeddings, allow_dangerous_deserialization=True)
+    retriever = db.as_retriever(search_kwargs={'k': 3})
 
 class AgentState(TypedDict):
     messages: Annotated[list, add_messages]
@@ -48,7 +72,7 @@ def format_history_for_prompt(messages: list[BaseMessage]) -> str:
     return "\n".join(buffer)
 
 def format_docs_for_prompt(docs: List[Document]) -> str:
-    return "\n\n".join([doc.page_content for doc in docs])
+    return "\n\n".join([doc.metadata.get("raw_text", doc.page_content) for doc in docs])
 
 
 def inject_system_prompt(state: AgentState) -> dict:

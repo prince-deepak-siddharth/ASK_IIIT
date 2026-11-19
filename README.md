@@ -24,6 +24,7 @@ ASK IIIT is an **agentic RAG (Retrieval-Augmented Generation) chatbot** built fo
 - [Getting Started](#getting-started)
 - [Docker Deployment](#docker-deployment)
 - [API Usage](#api-usage)
+- [Advanced Retrieval & Evaluation](#advanced-retrieval--evaluation)
 
 ---
 
@@ -33,6 +34,8 @@ ASK IIIT is an **agentic RAG (Retrieval-Augmented Generation) chatbot** built fo
 - **Query Classification** — Automatically routes queries to the right pipeline (Simple RAG / Comparative RAG / Conversational)
 - **Query Decomposition** — Breaks down complex comparative questions into sub-queries
 - **PDF Ingestion** — Ingest college PDFs into a FAISS vector store
+- **Advanced Retrieval** — Hybrid dense + BM25 search, Reciprocal Rank Fusion, cross-encoder reranking, multi-query expansion
+- **Evaluation Suite** — Retrieval metrics (Hit@k, MRR, nDCG) and LLM-judge answer scoring
 - **Multi-Turn Threads** — Each conversation has its own thread with full history
 - **Persistent Memory** — Conversations are checkpointed and can be resumed
 - **Real-Time Streaming** — Token-by-token response streaming in both UI and API
@@ -50,7 +53,7 @@ ASK IIIT is an **agentic RAG (Retrieval-Augmented Generation) chatbot** built fo
 │                                                                     │
 │   ┌─────────────────────┐         ┌─────────────────────┐          │
 │   │   Streamlit UI      │         │   Any HTTP Client   │          │
-│   │   (app.py)          │         │   (curl / frontend)  │          │
+│   │   (apps/)           │         │   (curl / frontend)  │          │
 │   │   Port: 8501        │         │                      │          │
 │   └────────┬────────────┘         └──────────┬───────────┘          │
 │            │                                  │                      │
@@ -61,14 +64,14 @@ ASK IIIT is an **agentic RAG (Retrieval-Augmented Generation) chatbot** built fo
 ┌────────────┼──────────────────────────────────┼──────────────────────┐
 │            ▼              SERVER LAYER        ▼                      │
 │   ┌─────────────────────────────────────────────────────────┐       │
-│   │              FastAPI Server (main.py)                    │       │
+│   │              FastAPI Server (apps/api)                  │       │
 │   │              Port: 8000                                  │       │
 │   │              StreamingResponse via astream_events        │       │
 │   └──────────────────────┬──────────────────────────────────┘       │
 │                          │                                           │
 │                          ▼                                           │
 │   ┌─────────────────────────────────────────────────────────┐       │
-│   │            LangGraph Agent (agent.py)                    │       │
+│   │            LangGraph Agent (ask_iiit)                    │       │
 │   │                                                          │       │
 │   │   ┌──────────┐  ┌──────────┐  ┌───────────────┐        │       │
 │   │   │ Query    │→ │ Classify │→ │ Route to      │        │       │
@@ -266,18 +269,34 @@ sequenceDiagram
 
 ```
 ASK_IIIT/
-├── agent.py              # LangGraph agent — nodes, edges, graph compilation
-├── app.py                # Streamlit UI — chat interface with threading
-├── main.py               # FastAPI server — REST API with streaming
-├── ingest.py             # PDF ingestion — loads PDFs into FAISS vector store
-├── requirements.txt      # Python dependencies
-├── Dockerfile            # Container image definition
-├── docker-compose.yml    # One-command Docker deployment
-├── .env                  # Environment variables (GOOGLE_API_KEY, etc.)
-├── data/                 # PDF documents to ingest (not tracked in git)
-└── vectorstore/          # FAISS index files (not tracked in git)
-    └── faiss_index2/
-        └── index.faiss
+├── ask_iiit/                     # Core Python package
+│   ├── agent.py                  #   LangGraph agent — nodes, edges, graph compilation
+│   └── rag/                      #   Advanced retrieval pipeline
+│       ├── config.py             #     paths + embedding model
+│       ├── indexing.py           #     clean → chunk → dedupe → FAISS + chunks.jsonl
+│       └── retrieval.py          #     AdvancedRetriever (dense + BM25 + RRF + rerank + multi-query)
+├── apps/                         # Entry points
+│   ├── streamlit_app.py          #   Streamlit chat UI with threading
+│   └── api.py                    #   FastAPI server with streaming
+├── evaluation/                   # Evaluation suite
+│   ├── metrics.py                #   Hit@k, Recall@k, MRR, nDCG@k
+│   ├── llm.py                    #   Groq judge/generator helpers
+│   ├── paths.py                  #   eval dir / results dir
+│   ├── generate_testset.py       #   synthetic Q/A set with ground-truth chunk ids
+│   ├── eval_retrieval.py         #   retrieval ablation study
+│   ├── eval_generation.py        #   LLM-as-judge answer quality
+│   ├── testset.jsonl             #   generated test questions
+│   └── results/                  #   JSON/Markdown outputs (not tracked)
+├── scripts/legacy_ingest.py      # Original basic ingestion script
+├── notebooks/check.ipynb         # Exploration notebook
+├── vectorstore/
+│   ├── advanced_index/           #   index used by the agent
+│   └── faiss_index2/             #   legacy index (fallback)
+├── data/                         # Source PDFs — not tracked
+├── Makefile                      # make index | ui | api | testset | eval
+├── Dockerfile, docker-compose.yml, .devcontainer/
+├── requirements.txt
+└── .env                          # GROQ_API_KEY etc. — not tracked
 ```
 
 ---
@@ -315,7 +334,8 @@ pip install -r requirements.txt
 Create a `.env` file:
 
 ```env
-GOOGLE_API_KEY=your_google_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
+# optional: AGENT_MODEL=openai/gpt-oss-20b   (Groq model used by the agent)
 ```
 
 ### 5. Ingest PDF Documents
@@ -323,22 +343,23 @@ GOOGLE_API_KEY=your_google_api_key_here
 Place your PDF files in the `data/` folder, then run:
 
 ```bash
-python ingest.py
+export PYTHONPATH=.            # run everything from the project root
+python -m ask_iiit.rag.indexing   # or: make index
 ```
 
-This creates the FAISS vector store in `vectorstore/faiss_index/`.
+This builds the hybrid index in `vectorstore/advanced_index/` (FAISS + BM25 chunk store).
 
 ### 6. Run the Application
 
 **Streamlit UI:**
 ```bash
-streamlit run app.py
+streamlit run apps/streamlit_app.py   # or: make ui
 ```
 Open → `http://localhost:8501`
 
 **FastAPI Server:**
 ```bash
-python main.py
+python apps/api.py   # or: make api
 ```
 Open → `http://localhost:8000/docs` (Swagger UI)
 
@@ -356,7 +377,7 @@ The app will be available at `http://localhost:8501`.
 
 ### Environment Variables
 
-Make sure your `.env` file exists with `GOOGLE_API_KEY` before building.
+Make sure your `.env` file exists with `GROQ_API_KEY` before building.
 
 ---
 
@@ -383,6 +404,60 @@ curl -X POST http://localhost:8000/chat/stream \
   -d '{"query": "Tell me about IIITDMJ placements"}' \
   --no-buffer
 ```
+
+---
+
+## Advanced Retrieval & Evaluation
+
+### Retrieval pipeline (`rag/`)
+
+```
+query ─► [multi-query expansion] ─► dense (FAISS, top 20) ┐
+                                  └► sparse (BM25, top 20) ┴► RRF fusion ─► cross-encoder rerank ─► top-k
+```
+
+| Stage | Detail |
+|---|---|
+| Indexing | PDF text cleaned, 800-char chunks (120 overlap), document name prepended, exact duplicates removed (770 dropped → 4,239 chunks) |
+| Dense | `all-MiniLM-L12-v2` embeddings, normalized, FAISS |
+| Sparse | BM25 (`rank-bm25`) over the same chunks |
+| Fusion | Reciprocal Rank Fusion (k=60) |
+| Rerank | `cross-encoder/ms-marco-MiniLM-L-6-v2` on the top 20 candidates |
+| Multi-query | LLM paraphrases the query; results from all variants are fused (used by the agent) |
+
+Every stage is a flag in `RetrievalConfig`, so each can be ablated.
+
+### Running it
+
+```bash
+python -m ask_iiit.rag.indexing                        # build vectorstore/advanced_index
+python -m evaluation.generate_testset --n 80    # synthetic Q/A with ground-truth chunks
+python -m evaluation.eval_retrieval             # retrieval ablation
+python -m evaluation.eval_generation --limit 50 # LLM-judge answer quality
+```
+
+Judge / answer models are set with `EVAL_JUDGE_MODEL` (default `openai/gpt-oss-120b`) and `EVAL_GEN_MODEL` (default `openai/gpt-oss-20b`).
+
+### Evaluation results
+
+**Retrieval ablation** — 80 synthetic questions, each with one ground-truth chunk (final k = 5):
+
+| Configuration | MRR | Hit@1 | Hit@3 | Hit@5 | nDCG@5 | Latency / query |
+|---|---|---|---|---|---|---|
+| Dense only | 0.375 | 0.263 | 0.500 | 0.538 | 0.416 | 11 ms |
+| BM25 only | 0.658 | 0.550 | 0.775 | 0.800 | 0.695 | 14 ms |
+| Hybrid (RRF) | 0.520 | 0.375 | 0.675 | 0.700 | 0.566 | 33 ms |
+| Dense + rerank | 0.517 | 0.450 | 0.588 | 0.613 | 0.542 | 532 ms |
+| **Hybrid + rerank (full)** | **0.679** | **0.588** | **0.775** | **0.800** | **0.709** | 594 ms |
+
+**Takeaways**
+- The full pipeline gives the best ranking quality (MRR 0.679, Hit@1 0.588). BM25 alone is close, and on Hit@5 it ties the full pipeline at 0.800.
+- Dense retrieval with the current MiniLM embedder is the weakest component (Hit@5 0.54). Reranking improves it (Hit@1 0.26 → 0.45) but cannot recover chunks it never retrieved. A stronger embedding model (e.g. `bge-base`, `e5`) is the most promising next step.
+- Reranking costs ~0.5 s per query on CPU.
+
+**Answer quality** (LLM judge, 1–5) — smoke test on the first 5 questions only: faithfulness 5.0, correctness 5.0, context relevance 5.0, retrieval hit@4 0.8. Run `python -m evaluation.eval_generation --limit 50` for a meaningful number.
+
+> **Caveat:** the questions are LLM-generated from the chunks, so they share wording with the source text. This favors lexical (BM25) retrieval and likely overstates all scores. Review `evaluation/testset.jsonl` by hand and add real student questions before drawing firm conclusions.
 
 ---
 
